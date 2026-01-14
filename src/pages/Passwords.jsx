@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, memo, useMemo } from 'react'
 import { supabase } from '../lib/supabase'
 import { Lock, Plus, Eye, EyeOff, Search } from 'lucide-react'
+import { logger } from '../utils/logger'
 
-export default function Passwords() {
+function Passwords() {
   const [passwords, setPasswords] = useState([])
   const [showAddForm, setShowAddForm] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
@@ -29,7 +30,7 @@ export default function Passwords() {
       if (error) throw error
       setPasswords(data || [])
     } catch (error) {
-      console.error('Error loading passwords:', error)
+      logger.error('Error loading passwords:', error)
     }
   }
 
@@ -58,7 +59,7 @@ export default function Passwords() {
       setShowAddForm(false)
       loadPasswords()
     } catch (error) {
-      console.error('Error adding password:', error)
+      logger.error('Error adding password:', error)
       const errorMessage = error?.message || error?.error_description || 'Unknown error occurred'
       alert(`Error adding password: ${errorMessage}\n\nCheck browser console for details.`)
     }
@@ -229,4 +230,6 @@ export default function Passwords() {
     </div>
   )
 }
+
+export default memo(Passwords)
 

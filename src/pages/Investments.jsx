@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, memo } from 'react'
 import { supabase } from '../lib/supabase'
 import { TrendingUp, Plus, DollarSign, PieChart, ArrowUp, ArrowDown } from 'lucide-react'
 import { PieChart as RechartsPieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts'
+import { logger } from '../utils/logger'
 
-export default function Investments() {
+function Investments() {
   const [investments, setInvestments] = useState([])
   const [showAddForm, setShowAddForm] = useState(false)
   const [newInvestment, setNewInvestment] = useState({
@@ -30,7 +31,7 @@ export default function Investments() {
       if (error) throw error
       setInvestments(data || [])
     } catch (error) {
-      console.error('Error loading investments:', error)
+      logger.error('Error loading investments:', error)
     }
   }
 
@@ -59,7 +60,7 @@ export default function Investments() {
       setShowAddForm(false)
       loadInvestments()
     } catch (error) {
-      console.error('Error adding investment:', error)
+      logger.error('Error adding investment:', error)
       const errorMessage = error?.message || error?.error_description || 'Unknown error occurred'
       alert(`Error adding investment: ${errorMessage}\n\nCheck browser console for details.`)
     }
@@ -284,4 +285,6 @@ export default function Investments() {
     </div>
   )
 }
+
+export default memo(Investments)
 

@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 import { DollarSign, Plus, TrendingUp, TrendingDown, Calendar } from 'lucide-react'
+// Tree-shake recharts imports - only import what we use
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 
-export default function Finance() {
+function Finance() {
   const [expenses, setExpenses] = useState([])
   const [showAddForm, setShowAddForm] = useState(false)
   const [newExpense, setNewExpense] = useState({ amount: '', category: '', description: '', date: new Date().toISOString().split('T')[0] })
@@ -30,7 +31,7 @@ export default function Finance() {
       if (error) throw error
       setExpenses(data || [])
     } catch (error) {
-      console.error('Error loading expenses:', error)
+      logger.error('Error loading expenses:', error)
     }
   }
 
@@ -77,7 +78,7 @@ export default function Finance() {
       setShowAddForm(false)
       loadExpenses()
     } catch (error) {
-      console.error('Error adding expense:', error)
+      logger.error('Error adding expense:', error)
       const errorMessage = error?.message || error?.error_description || 'Unknown error occurred'
       alert(`Error adding expense: ${errorMessage}\n\nCheck browser console for details.`)
     }
@@ -288,4 +289,6 @@ export default function Finance() {
     </div>
   )
 }
+
+export default memo(Finance)
 

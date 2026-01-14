@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, memo } from 'react'
 import { supabase } from '../lib/supabase'
 import { Activity, Target, TrendingUp, Plus } from 'lucide-react'
+import { logger } from '../utils/logger'
 
-export default function Health() {
+function Health() {
   const [proteinCount, setProteinCount] = useState(0)
   const [targetProtein, setTargetProtein] = useState(150)
   const [foodEntries, setFoodEntries] = useState([])
@@ -27,7 +28,7 @@ export default function Health() {
       const total = (data || []).reduce((sum, entry) => sum + (entry.protein || 0), 0)
       setProteinCount(total)
     } catch (error) {
-      console.error('Error loading food entries:', error)
+      logger.error('Error loading food entries:', error)
     }
   }
 
@@ -51,7 +52,7 @@ export default function Health() {
       setShowAddForm(false)
       loadFoodEntries()
     } catch (error) {
-      console.error('Error adding food:', error)
+      logger.error('Error adding food:', error)
       const errorMessage = error?.message || error?.error_description || 'Unknown error occurred'
       alert(`Error adding food entry: ${errorMessage}\n\nCheck browser console for details.`)
     }
@@ -223,4 +224,6 @@ export default function Health() {
     </div>
   )
 }
+
+export default memo(Health)
 

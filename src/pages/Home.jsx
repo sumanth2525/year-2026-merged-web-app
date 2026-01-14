@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, memo } from 'react'
 import { supabase } from '../lib/supabase'
 import { Activity, DollarSign, FileText, TrendingUp, Lock, Target, Calendar } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { logger } from '../utils/logger'
 
-export default function Home() {
+function Home() {
   const [stats, setStats] = useState({
     protein: { current: 0, target: 150 },
     expenses: { today: 0, month: 0 },
@@ -76,7 +77,7 @@ export default function Home() {
         reminders: { upcoming: (reminders || []).length }
       })
     } catch (error) {
-      console.error('Error loading dashboard stats:', error)
+      logger.error('Error loading dashboard stats:', error)
     }
   }
 
@@ -238,7 +239,7 @@ function RecentExpenses() {
 
       setExpenses(data || [])
     } catch (error) {
-      console.error('Error loading expenses:', error)
+      logger.error('Error loading expenses:', error)
     }
   }
 
@@ -279,7 +280,7 @@ function UpcomingReminders() {
 
       setReminders(data || [])
     } catch (error) {
-      console.error('Error loading reminders:', error)
+      logger.error('Error loading reminders:', error)
     }
   }
 
@@ -303,4 +304,6 @@ function UpcomingReminders() {
     </div>
   )
 }
+
+export default memo(Home)
 

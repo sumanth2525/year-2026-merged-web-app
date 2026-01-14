@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, memo } from 'react'
 import { supabase } from '../lib/supabase'
 import { FileText, Plus, Bell, CheckCircle, Circle, Calendar } from 'lucide-react'
+import { logger } from '../utils/logger'
 
-export default function Notes() {
+function Notes() {
   const [notes, setNotes] = useState([])
   const [reminders, setReminders] = useState([])
   const [todos, setTodos] = useState([])
@@ -28,7 +29,7 @@ export default function Notes() {
       if (error) throw error
       setNotes(data || [])
     } catch (error) {
-      console.error('Error loading notes:', error)
+      logger.error('Error loading notes:', error)
     }
   }
 
@@ -42,7 +43,7 @@ export default function Notes() {
       if (error) throw error
       setReminders(data || [])
     } catch (error) {
-      console.error('Error loading reminders:', error)
+      logger.error('Error loading reminders:', error)
     }
   }
 
@@ -56,7 +57,7 @@ export default function Notes() {
       if (error) throw error
       setTodos(data || [])
     } catch (error) {
-      console.error('Error loading todos:', error)
+      logger.error('Error loading todos:', error)
     }
   }
 
@@ -73,7 +74,7 @@ export default function Notes() {
       setShowAddForm(false)
       loadNotes()
     } catch (error) {
-      console.error('Error adding note:', error)
+      logger.error('Error adding note:', error)
       const errorMessage = error?.message || error?.error_description || 'Unknown error occurred'
       alert(`Error adding note: ${errorMessage}\n\nCheck browser console for details.`)
     }
@@ -97,7 +98,7 @@ export default function Notes() {
       setShowAddForm(false)
       loadReminders()
     } catch (error) {
-      console.error('Error adding reminder:', error)
+      logger.error('Error adding reminder:', error)
       alert('Error adding reminder')
     }
   }
@@ -120,7 +121,7 @@ export default function Notes() {
       setShowAddForm(false)
       loadTodos()
     } catch (error) {
-      console.error('Error adding todo:', error)
+      logger.error('Error adding todo:', error)
       alert('Error adding todo')
     }
   }
@@ -135,7 +136,7 @@ export default function Notes() {
       if (error) throw error
       loadTodos()
     } catch (error) {
-      console.error('Error updating todo:', error)
+      logger.error('Error updating todo:', error)
     }
   }
 
@@ -454,4 +455,6 @@ export default function Notes() {
     </div>
   )
 }
+
+export default memo(Notes)
 

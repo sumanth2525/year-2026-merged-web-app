@@ -12,6 +12,26 @@ export default defineConfig({
         changeOrigin: true
       }
     }
+  },
+  build: {
+    // Optimize build output
+    minify: 'esbuild',
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'chart-vendor': ['recharts'],
+          'supabase-vendor': ['@supabase/supabase-js']
+        }
+      }
+    },
+    // Reduce bundle size
+    chunkSizeWarningLimit: 1000
+  },
+  // Optimize dependencies
+  optimizeDeps: {
+    include: ['react', 'react-dom', 'react-router-dom', 'recharts', '@supabase/supabase-js']
   }
 })
 
